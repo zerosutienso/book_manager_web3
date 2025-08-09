@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>書籍管理系統 - 登錄</title>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"></noscript>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8f9ff;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: #7f8c8d;
+        }
+
+        .auth-tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            transform: translateY(-1px);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #f8d7da, #f1b0b7);
+            color: #721c24;
+            border: 1px solid #f1b0b7;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 30px 20px;
+            }
+            
+            .auth-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>📚 書籍管理系統</h1>
+            <p>請登錄或註冊以繼續</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">登錄</button>
+            <button class="auth-tab" onclick="switchTab('register')">註冊</button>
+        </div>
+
+        <div id="message"></div>
+
+        <!-- 登錄表單 -->
+        <form id="login-form" class="auth-form active">
+            <div class="form-group">
+                <label for="login-username">用戶名</label>
+                <input type="text" id="login-username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">密碼</label>
+                <input type="password" id="login-password" name="password" required>
+            </div>
+            
+            <button type="submit" id="login-btn">登錄</button>
+        </form>
+
+        <!-- 註冊表單 -->
+        <form id="register-form" class="auth-form">
+            <div class="form-group">
+                <label for="register-username">用戶名</label>
+                <input type="text" id="register-username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-email">郵箱</label>
+                <input type="email" id="register-email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="register-password">密碼</label>
+                <input type="password" id="register-password" name="password" required>
+            </div>
+            
+            <button type="submit" id="register-btn">註冊</button>
+        </form>
+    </div>
+
+    <script>
+        let isSubmitting = false;
+
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 檢查是否已經登錄
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                verifyTokenAndRedirect(token);
+            }
+
+            // 表單提交事件
+            document.getElementById('login-form').addEventListener('submit', handleLogin);
+            document.getElementById('register-form').addEventListener('submit', handleRegister);
+        });
+
+        function switchTab(tab) {
+            // 更新標籤狀態
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+
+            // 更新表單顯示
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            document.getElementById(`${tab}-form`).classList.add('active');
+
+            // 清除消息
+            clearMessage();
+        }
+
+        async function verifyTokenAndRedirect(token) {
+            try {
+                const response = await fetch('/api/auth/verify', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Token 有效，跳轉到主頁
+                    window.location.href = '/';
+                } else {
+                    // Token 無效，清除本地存儲
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userInfo');
+                }
+            } catch (error) {
+                console.error('Token 驗證失敗:', error);
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userInfo');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            if (isSubmitting) return;
+            
+            const submitBtn = document.getElementById('login-btn');
+            const originalText = submitBtn.textContent;
+            
+            try {
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = '登錄中...';
+                
+                const formData = new FormData(e.target);
+                const loginData = {
+                    username: formData.get('username').trim(),
+                    password: formData.get('password')
+                };
+
+                // 驗證必填欄位
+                if (!loginData.username || !loginData.password) {
+                    showMessage('請填寫用戶名和密碼', 'error');
+                    return;
+                }
+
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(loginData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    // 保存 Token 和用戶信息
+                    localStorage.setItem('authToken', result.data.token);
+                    localStorage.setItem('userInfo', JSON.stringify(result.data.user));
+                    
+                    showMessage(result.message, 'success');
+                    
+                    // 延遲跳轉
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('登錄失敗:', error);
+                showMessage('登錄失敗：' + error.message, 'error');
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            if (isSubmitting) return;
+            
+            const submitBtn = document.getElementById('register-btn');
+            const originalText = submitBtn.textContent;
+            
+            try {
+                isSubmitting = true;
+                submitBtn.disabled = true;
+                submitBtn.textContent = '註冊中...';
+                
+                const formData = new FormData(e.target);
+                const registerData = {
+                    username: formData.get('username').trim(),
+                    email: formData.get('email').trim(),
+                    password: formData.get('password')
+                };
+
+                // 驗證必填欄位
+                if (!registerData.username || !registerData.email || !registerData.password) {
+                    showMessage('請填寫所有必填欄位', 'error');
+                    return;
+                }
+
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(registerData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    // 保存 Token 和用戶信息
+                    localStorage.setItem('authToken', result.data.token);
+                    localStorage.setItem('userInfo', JSON.stringify(result.data.user));
+                    
+                    showMessage(result.message, 'success');
+                    
+                    // 延遲跳轉
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+                
+            } catch (error) {
+                console.error('註冊失敗:', error);
+                showMessage('註冊失敗：' + error.message, 'error');
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        }
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="message ${type}">${escapeHtml(message)}</div>`;
+            setTimeout(clearMessage, 5000);
+        }
+
+        function clearMessage() {
+            document.getElementById('message').innerHTML = '';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

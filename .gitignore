@@ -1,0 +1,58 @@
+# Rust 編譯產物
+/target/
+**/*.rs.bk
+*.pdb
+
+# Cargo
+Cargo.lock
+
+# IDE 和編輯器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系統文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 日誌文件
+*.log
+logs/
+
+# 環境配置文件
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# 臨時文件
+tmp/
+temp/
+*.tmp
+*.temp
+
+# 備份文件
+*.bak
+*.backup
+
+# 運行時文件
+*.pid
+*.seed
+*.pid.lock
+
+# 依賴目錄
+node_modules/
+
+# 但要保留重要的文檔和配置文件
+!README.md
+!*.md
+!Cargo.toml
+!.gitignore
